@@ -18,7 +18,7 @@ export default function Page() {
               <span className="mono muted">Títulos e frases</span>
               <h3>Ashcroft</h3>
               <p>Tipografia marcante para títulos e textos de impacto. Fonte desenvolvida por Peregrin Studio. Os títulos desta plataforma já usam a Ashcroft.</p>
-              <p>É uma fonte comercial. Para instalar no seu computador, peça o arquivo e a licença a quem assina a identidade.</p>
+              <p>A Tácito tem os direitos de uso da Ashcroft. Para instalar no seu computador, peça os arquivos a quem assina a identidade.</p>
             </div>
           </article>
           <article className="card">
@@ -72,7 +72,7 @@ export default function Page() {
         <p style={{ marginTop: 12 }}><Proposta /> <span className="muted" style={{ fontSize: 14 }}>Os tamanhos são ponto de partida, ainda não validados. O preço acima é um exemplo de formato, não um valor real.</span></p>
       </Bloco>
 
-      <Bloco id="instalar" titulo="Como instalar" sub="As fontes DM são gratuitas. A Ashcroft é licenciada.">
+      <Bloco id="instalar" titulo="Como instalar" sub="As fontes DM são gratuitas. A Ashcroft é licenciada pela Tácito.">
         <div className="grade">
           <div className="prosa"><h3>No Mac</h3><p className="muted">Baixe no Google Fonts, abra o arquivo .ttf e clique em “Instalar”. Reabra o programa em que vai usar.</p></div>
           <div className="prosa"><h3>No Windows</h3><p className="muted">Baixe, clique com o botão direito no arquivo .ttf e escolha “Instalar para todos os usuários”.</p></div>
