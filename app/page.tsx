@@ -6,7 +6,7 @@ export default function Home() {
   return (
     <Pagina>
       <header className="hero">
-        <div className="assinatura" style={{ backgroundImage: `url(${urlAtivo("prev/grafismo_01.jpg")})` }}>
+        <div className="assinatura" style={{ backgroundImage: `url(${urlAtivo("grafismo/tacito_grafismo_01_vino_v1.svg")})` }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={urlAtivo("logo/tacito_logo_vertical_pomodoro_v1.svg")} alt="Tácito, signature pizzeria" />
         </div>

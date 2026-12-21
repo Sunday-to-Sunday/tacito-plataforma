@@ -154,7 +154,7 @@ dialog.busca p { padding: 18px; color: var(--muted); }
 .favs { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; }
 .favs button { border: 1px solid var(--line); background: transparent; padding: 0; cursor: pointer; }
 .favs img { width: 100%; display: block; }
-.assinatura { border: 1px solid var(--line); background-size: cover; background-position: center; display: grid; place-items: center; padding: clamp(36px, 9vw, 110px) 24px; margin-bottom: 14px; }
+.assinatura { border: 1px solid var(--line); background-color: var(--carbone); background-size: cover; background-position: center; display: grid; place-items: center; padding: clamp(36px, 9vw, 110px) 24px; margin-bottom: 14px; }
 .assinatura img { width: min(420px, 70%); }
 .faixa { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .faixa a { border: 1px solid var(--line); display: block; }
