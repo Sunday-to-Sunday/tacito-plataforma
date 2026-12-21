@@ -34,12 +34,12 @@ export default function Home() {
 
       <section className="bloco" aria-labelledby="pecas">
         <h2 id="pecas">A marca em peças</h2>
-        <p className="sub">Os key visuals mostram como logo, cor, tipografia e foto trabalham juntos.</p>
+        <p className="sub">Da fachada à caixa de pizza: a identidade aplicada.</p>
         <div className="faixa">
-          {["01_o-silencio", "04_faixa", "06_cardapio"].map((k) => (
-            <Link key={k} href="/key-visuals" aria-label="Ver os key visuals">
+          {["fachada", "pizza-box", "avental"].map((k) => (
+            <Link key={k} href="/aplicacoes" aria-label="Ver as aplicações da marca">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={urlAtivo(`prev/kv_${k}.jpg`)} alt="" loading="lazy" />
+              <img src={urlAtivo(`prev/aplicacao_${k}.jpg`)} alt="" loading="lazy" />
             </Link>
           ))}
         </div>

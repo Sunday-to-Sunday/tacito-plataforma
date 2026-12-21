@@ -5,7 +5,7 @@ import { ATIVOS, CAPITULOS, CORES, DICIONARIO, TAREFAS } from "@/lib/brand";
 
 type Item = { rotulo: string; tipo: string; href?: string; copiar?: string; chaves: string };
 const semAcento = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-const CAMINHO: Record<string, string> = { Logo: "/logo#baixar", Grafismo: "/grafismo", "Ilustração": "/grafismo#ilustracoes", "Key visual": "/key-visuals", Tipografia: "/tipografia" };
+const CAMINHO: Record<string, string> = { Logo: "/logo#baixar", Grafismo: "/grafismo", "Ilustração": "/grafismo#ilustracoes", "Key visual": "/key-visuals", "Aplicação": "/aplicacoes", Tipografia: "/tipografia" };
 
 const INDICE: Item[] = [
   ...TAREFAS.map((t) => ({ rotulo: t.titulo, tipo: "Tarefa", href: t.href, chaves: `${t.titulo} ${t.apoio} ${t.busca}` })),

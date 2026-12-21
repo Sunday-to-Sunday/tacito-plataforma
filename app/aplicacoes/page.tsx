@@ -1,14 +1,16 @@
-import Link from "next/link";
-import { Bloco, Capitulo, Pendente } from "@/components/ui";
+import Carrossel from "@/components/Carrossel";
+import { Bloco, Capitulo } from "@/components/ui";
+import { ATIVOS, urlAtivo } from "@/lib/brand";
 
 export const metadata = { title: "Aplicações" };
-const ITENS = ["Fachada e sinalização", "Caixa de pizza e embalagens", "Cardápio impresso", "Papelaria e cartão", "Posts e stories", "Uniforme e enxoval"];
 export default function Page() {
+  const apps = ATIVOS.filter((a) => a.categoria === "Aplicação");
   return (
-    <Capitulo slug="aplicacoes" regra="Mockup é simulação para aprovar uma ideia. Não é arquivo de produção.">
-      <Bloco id="mockups" titulo="A marca no mundo real" sub="Os mockups são feitos a partir dos elementos oficiais.">
-        <div className="grade">{ITENS.map((i) => <Pendente key={i} titulo={i}>Mockup ainda não produzido.</Pendente>)}</div>
-        <p style={{ marginTop: 20 }} className="muted">Enquanto os mockups não chegam, dá para montar peças simples no <Link href="/estudio">Estúdio Tácito</Link> e ver as composições de referência em <Link href="/key-visuals">Key visuals</Link>.</p>
+    <Capitulo slug="aplicacoes" regra="Mockup é simulação para apresentar e aprovar uma ideia. Não é arquivo de produção.">
+      <Bloco id="mockups" titulo="A marca no mundo real" sub={`${apps.length} aplicações: da fachada à nota fiscal. Passe para o lado e baixe a imagem que precisar.`}>
+        <Carrossel rotulo="Aplicações da marca"
+          itens={apps.map((a) => ({ src: urlAtivo(a.previa!), alt: a.nome, titulo: a.nome.replace("Aplicação · ", ""), baixar: urlAtivo(a.arquivos[0].caminho, true), formato: "JPG" }))} />
+        <p className="aviso" style={{ marginTop: 16 }}>As imagens são simulações. Para produzir qualquer uma destas peças, use os arquivos de logo, cor e grafismo dos outros capítulos e peça uma prova ao fornecedor.</p>
       </Bloco>
     </Capitulo>
   );

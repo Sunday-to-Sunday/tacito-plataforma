@@ -1,13 +1,13 @@
 "use client";
 import { useRef, useState } from "react";
-import { CORES, LOGO_SOBRE, cor, urlAtivo } from "@/lib/brand";
+import { ASSINATURAS, CORES, LOGO_SOBRE, cor, urlAtivo } from "@/lib/brand";
 
 const MIN = 96; // proposta de largura mínima em tela, em px
 
 export default function LogoPlayground() {
   const [fundo, setFundo] = useState("carbone");
   const [foto, setFoto] = useState<{ url: string; escura: boolean } | null>(null);
-  const [versao, setVersao] = useState<"vertical" | "wordmark">("vertical");
+  const [versao, setVersao] = useState("vertical");
   const [largura, setLargura] = useState(220);
   const arquivo = useRef<HTMLInputElement>(null);
 
@@ -55,8 +55,9 @@ export default function LogoPlayground() {
         <div className="campo">
           <span>Versão</span>
           <div className="chips">
-            <button className="chip" aria-pressed={versao === "vertical"} onClick={() => setVersao("vertical")}>Vertical</button>
-            <button className="chip" aria-pressed={versao === "wordmark"} onClick={() => setVersao("wordmark")}>Só a assinatura</button>
+            {ASSINATURAS.map((x) => (
+              <button key={x.id} className="chip" aria-pressed={versao === x.id} onClick={() => setVersao(x.id)}>{x.nome}</button>
+            ))}
           </div>
         </div>
         <label className="campo">

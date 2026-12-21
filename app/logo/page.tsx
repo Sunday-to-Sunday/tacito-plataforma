@@ -1,6 +1,7 @@
+import Assinaturas from "@/components/Assinaturas";
 import LogoPlayground from "@/components/LogoPlayground";
-import { Bloco, Capitulo, CardAtivo, Pendente, Proposta } from "@/components/ui";
-import { ATIVOS, CORES, LOGO_SOBRE, urlAtivo } from "@/lib/brand";
+import { Bloco, Capitulo, Proposta } from "@/components/ui";
+import { CORES, LOGO_SOBRE, urlAtivo } from "@/lib/brand";
 
 export const metadata = { title: "Logo" };
 const ERROS: { nome: string; estilo: React.CSSProperties; fundo?: string; arq?: string }[] = [
@@ -13,22 +14,25 @@ const ERROS: { nome: string; estilo: React.CSSProperties; fundo?: string; arq?: 
 ];
 
 export default function Page() {
-  const logos = ATIVOS.filter((a) => a.categoria === "Logo");
   return (
     <Capitulo slug="logo" regra="Logo vermelho (Pomodoro) sobre fundo escuro. Logo Vino sobre fundo claro. Nunca redesenhe: baixe o arquivo.">
       <Bloco id="playground" titulo="Teste antes de usar" sub="Escolha o fundo e a plataforma mostra a versão correta do logo para ele.">
         <LogoPlayground />
       </Bloco>
 
-      <Bloco id="baixar" titulo="Baixar o logo" sub="Duas versões, cada uma em duas cores. Escolha pela cor do fundo, não pelo gosto.">
-        <div className="grade">
-          {logos.map((a) => <CardAtivo key={a.id} a={a} />)}
-        </div>
-        <div style={{ marginTop: 16 }}>
-          <Pendente titulo="Logo horizontal, selo circular, selo oval e monograma T">
-            Essas quatro versões fazem parte do sistema, mas os arquivos oficiais ainda não foram entregues. Entram aqui assim que existirem. Até lá, use a versão vertical ou só a assinatura.
-          </Pendente>
-        </div>
+      <Bloco id="baixar" titulo="As assinaturas" sub="Sete versões, cada uma para um tipo de espaço. Escolha a versão pelo espaço e a cor pelo fundo.">
+        <Assinaturas />
+        <figure style={{ margin: "18px 0 0", alignItems: "center" }} className="duas completa">
+          <div style={{ background: "var(--fior)", border: "1px solid var(--line)", padding: "10%", display: "grid", placeItems: "center" }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={urlAtivo("logo/tacito_logo_completa_pomodoro_v1.svg")} alt="Assinatura completa da Tácito, com descritor, ano, frase e cidade" loading="lazy" />
+          </div>
+          <figcaption className="prosa">
+            <h3>Assinatura completa</h3>
+            <p className="muted">A versão mais extensa, com descritor, ano, a frase “Pizza para quem não se satisfaz com o comum”, cidade e handle. Para vitrine, sacola e parede.</p>
+            <p className="aviso" style={{ marginTop: 10 }}><b>Download em espera.</b> O arquivo oficial desta versão está com “SIGANTURE” no lugar de “SIGNATURE”. Ela volta para os downloads assim que o desenho for corrigido.</p>
+          </figcaption>
+        </figure>
       </Bloco>
 
       <Bloco id="fundos" titulo="A versão certa para cada fundo" sub="As seis combinações definidas na identidade.">

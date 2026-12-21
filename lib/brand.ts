@@ -1,5 +1,5 @@
 // Fonte única dos dados da marca. Tudo aqui veio do Figma da Tácito ou está marcado como proposta.
-export const VERSAO = { numero: "0.3", data: "21/12/2026" };
+export const VERSAO = { numero: "1.0", data: "21/12/2026" };
 
 export type Cor = { id: string; nome: string; hex: string; papel: string; clara: boolean };
 export const CORES: Cor[] = [
@@ -52,7 +52,7 @@ export const CAPITULOS: Capitulo[] = [
   { slug: "fotografia", titulo: "Fotografia", leigo: "Como são as fotos", tese: "Luz baixa, pessoas implícitas, pizza de verdade.", grupo: "Marca", busca: "foto fotos fotografia imagem imagens" },
   { slug: "motion", titulo: "Motion", leigo: "Animações", tese: "O logo se escreve como uma assinatura.", grupo: "Marca", busca: "animacao motion video gif movimento" },
   { slug: "key-visuals", titulo: "Key visuals", leigo: "Peças-mãe", tese: "As peças que dão o tom de todas as outras.", grupo: "Arquivos", busca: "kv key visual peca poster cartaz cardapio" },
-  { slug: "aplicacoes", titulo: "Aplicações", leigo: "A marca em uso", tese: "A marca no mundo real.", grupo: "Arquivos", busca: "mockup aplicacao fachada caixa cardapio papelaria instagram post" },
+  { slug: "aplicacoes", titulo: "Aplicações", leigo: "A marca em uso", tese: "A marca no mundo real.", grupo: "Arquivos", busca: "mockup aplicacao fachada caixa cardapio papelaria sacola avental louca letreiro" },
   { slug: "videocase", titulo: "Videocase", leigo: "Vídeo da marca", tese: "A história da identidade em vídeo.", grupo: "Arquivos", busca: "video videocase case filme" },
   { slug: "downloads", titulo: "Downloads", leigo: "Baixar arquivos", tese: "Chegue com uma necessidade, saia com o arquivo certo.", grupo: "Arquivos", busca: "baixar download arquivos kit zip grafica social dicionario" },
   { slug: "estudio", titulo: "Estúdio Tácito", leigo: "Criar um grafismo", tese: "Crie dentro das regras da marca e exporte.", grupo: "Criar", busca: "criar gerar grafismo post story fundo estudio compor" },
@@ -61,7 +61,7 @@ export const CAPITULOS: Capitulo[] = [
 
 export type Arquivo = { formato: string; caminho: string; para: string };
 export type Ativo = {
-  id: string; nome: string; categoria: "Logo" | "Grafismo" | "Ilustração" | "Key visual" | "Tipografia";
+  id: string; nome: string; categoria: "Logo" | "Grafismo" | "Ilustração" | "Key visual" | "Aplicação" | "Tipografia";
   quando: string; fundo?: string; previa?: string; arquivos: Arquivo[]; busca: string;
 };
 const PARA = {
@@ -70,24 +70,45 @@ const PARA = {
   pngFundo: "PNG: imagem pronta para usar como fundo.",
   pngPeca: "PNG: a peça inteira, em 1920 × 1080.",
 };
-const logo = (versao: "vertical" | "wordmark", c: "pomodoro" | "vino"): Ativo => ({
-  id: `logo-${versao}-${c}`,
-  nome: `Logo ${versao === "vertical" ? "vertical" : "só a assinatura"} · ${c === "pomodoro" ? "Pomodoro" : "Vino"}`,
+export type CorLogo = "pomodoro" | "vino" | "semola" | "crosta";
+export const NOME_COR: Record<CorLogo, string> = { pomodoro: "Pomodoro", vino: "Vino", semola: "Semola", crosta: "Crosta" };
+/** Fundo em que cada cor de logo é mostrada na prévia. */
+export const FUNDO_DA_COR: Record<CorLogo, string> = { pomodoro: "carbone", vino: "fior-di-latte", semola: "san-marzano", crosta: "carbone" };
+export type Assinatura = { id: string; nome: string; quando: string; cores: CorLogo[]; busca: string };
+// As sete assinaturas da apresentação final (capítulo 05). A sétima, "completa", fica fora dos downloads: ver capítulo de Logo.
+export const ASSINATURAS: Assinatura[] = [
+  { id: "vertical", nome: "Vertical", quando: "A versão principal. Use sempre que houver espaço em altura.", cores: ["pomodoro", "vino"], busca: "principal empilhado" },
+  { id: "horizontal", nome: "Horizontal", quando: "Para espaços largos e baixos: cabeçalho de site, rodapé, assinatura de e-mail, faixa.", cores: ["pomodoro", "vino"], busca: "deitado cabecalho rodape email" },
+  { id: "wordmark", nome: "Só a assinatura", quando: "Para tamanhos pequenos ou quando o descritor já aparece em outro lugar da peça.", cores: ["pomodoro", "vino"], busca: "sem descritor so nome pequeno" },
+  { id: "arco", nome: "Em arco", quando: "Versão de carimbo, com BRA e SP. Para relevo, bordado, carimbo e peças redondas.", cores: ["pomodoro", "vino"], busca: "arco carimbo relevo bordado bra sp" },
+  { id: "selo-oval", nome: "Selo oval", quando: "Selo de fechamento: caixa, adesivo, porta-copo, lacre.", cores: ["semola", "pomodoro", "vino"], busca: "selo oval adesivo caixa lacre porta-copo" },
+  { id: "monograma", nome: "Monograma T", quando: "Para espaços mínimos: foto de perfil, favicon, botão, gelo, louça.", cores: ["crosta", "pomodoro", "vino"], busca: "monograma t icone avatar perfil favicon" },
+  { id: "monograma-nome", nome: "Monograma com nome", quando: "Monograma com o nome em Ashcroft. Para rodapé de impressos e nota fiscal.", cores: ["crosta", "pomodoro", "vino"], busca: "monograma nome rodape nota" },
+];
+const logos: Ativo[] = ASSINATURAS.flatMap((a) => a.cores.map((c): Ativo => ({
+  id: `logo-${a.id}-${c}`,
+  nome: `Logo ${a.nome.toLowerCase()} · ${NOME_COR[c]}`,
   categoria: "Logo",
-  quando: c === "pomodoro" ? "Use sobre fundos escuros: Carbone, Vino e San Marzano." : "Use sobre fundos claros: Fior di Latte, Semola e Crosta.",
-  fundo: c === "pomodoro" ? "carbone" : "fior-di-latte",
+  quando: a.quando,
+  fundo: FUNDO_DA_COR[c],
   arquivos: [
-    { formato: "SVG", caminho: `logo/tacito_logo_${versao}_${c}_v1.svg`, para: PARA.svg },
-    { formato: "PNG", caminho: `logo/tacito_logo_${versao}_${c}_v1.png`, para: PARA.png },
+    { formato: "SVG", caminho: `logo/tacito_logo_${a.id}_${c}_v1.svg`, para: PARA.svg },
+    { formato: "PNG", caminho: `logo/tacito_logo_${a.id}_${c}_v1.png`, para: PARA.png },
   ],
-  busca: `logo logotipo assinatura ${versao} ${c} ${c === "pomodoro" ? "vermelho fundo escuro" : "vinho escuro fundo claro"}`,
-});
+  busca: `logo logotipo assinatura ${a.id} ${a.busca} ${c} ${c === "pomodoro" ? "vermelho fundo escuro" : c === "vino" ? "vinho escuro fundo claro" : ""}`,
+})));
+export const APLICACOES: [string, string][] = [
+  ["fachada", "Fachada"], ["letreiro", "Letreiro luminoso"], ["vitrine", "Adesivo de vitrine"], ["assinatura", "Assinatura na parede"],
+  ["ambiente", "Assinatura na massa"], ["pizza-box", "Caixa de pizza"], ["paper-bag", "Sacola de papel"], ["tote-bag", "Ecobag"],
+  ["avental", "Avental"], ["menu-capa", "Capa do cardápio"], ["menu-pagina", "Cardápio aberto"], ["cartao-relevo", "Relevo em papel"],
+  ["coaster", "Porta-copo"], ["coasters", "Porta-copos na bandeja"], ["prato", "Louça"], ["gelo", "Gelo com monograma"], ["nota-fiscal", "Nota fiscal"],
+];
 const KVS: [string, string][] = [
   ["01_o-silencio", "O silêncio"], ["02_assinatura", "Assinatura"], ["03_lista", "Lista"],
   ["04_faixa", "Faixa Tácito"], ["05_massa-descansa", "Aqui a massa descansa"], ["06_cardapio", "Cardápio"],
 ];
 export const ATIVOS: Ativo[] = [
-  logo("vertical", "pomodoro"), logo("vertical", "vino"), logo("wordmark", "pomodoro"), logo("wordmark", "vino"),
+  ...logos,
   ...[1, 2, 3].map((i): Ativo => ({
     id: `grafismo-0${i}`, nome: `Grafismo 0${i}`, categoria: "Grafismo",
     quando: "Use como fundo. O fio é Vino e vai sobre Carbone.", previa: `prev/grafismo_0${i}.jpg`,
@@ -118,6 +139,12 @@ export const ATIVOS: Ativo[] = [
     arquivos: [{ formato: "PNG", caminho: `kv/tacito_kv_${arq}_v1.png`, para: PARA.pngPeca }],
     busca: `key visual kv peca ${nome.toLowerCase()} cartaz poster`,
   })),
+  ...APLICACOES.map(([arq, nome]): Ativo => ({
+    id: `aplicacao-${arq}`, nome: `Aplicação · ${nome}`, categoria: "Aplicação",
+    quando: "Mockup: simulação para apresentar a marca. Não é arquivo de produção.", previa: `prev/aplicacao_${arq}.jpg`,
+    arquivos: [{ formato: "JPG", caminho: `aplicacoes/tacito_aplicacao_${arq}_v1.jpg`, para: "JPG: imagem do mockup em alta." }],
+    busca: `mockup aplicacao ${nome.toLowerCase()} ${arq}`,
+  })),
   {
     id: "fonte-ashcroft", nome: "Fonte Ashcroft", categoria: "Tipografia",
     quando: "A fonte dos títulos, em 16 estilos. Instale antes de abrir arquivos da marca.",
@@ -133,22 +160,22 @@ export const PACOTES: Record<string, { nome: string; quem: string; ids: string[]
   completo: { nome: "Kit completo", quem: "Tudo o que existe hoje", ids: ATIVOS.map((a) => a.id), mensagem: "" },
   grafica: {
     nome: "Para a gráfica", quem: "Gráfica e fornecedor de impressão",
-    ids: ["logo-vertical-pomodoro", "logo-vertical-vino", "logo-wordmark-pomodoro", "logo-wordmark-vino", "grafismo-01", "grafismo-02", "grafismo-03", "ilustracao-mesa"],
+    ids: [...logos.map((l) => l.id), "grafismo-01", "grafismo-02", "grafismo-03", "ilustracao-mesa", "fonte-ashcroft"],
     mensagem: "Olá! Seguem os arquivos da marca Tácito. Use os SVG (vetor) para impressão. As cores são: Carbone #2E120E, Vino #4D060C, San Marzano #980C14, Crosta #AF5828, Pomodoro #ED051D, Semola #B39362 e Fior di Latte #EBE7DB. Antes de rodar, peço uma prova de cor para aprovação.",
   },
   social: {
     nome: "Para social media", quem: "Quem cuida do Instagram",
-    ids: ["logo-vertical-pomodoro", "logo-vertical-vino", "logo-wordmark-pomodoro", "logo-wordmark-vino", "grafismo-01", "grafismo-02", "grafismo-03", "kv-01_o-silencio", "kv-04_faixa", "kv-05_massa-descansa"],
+    ids: ["logo-vertical-pomodoro", "logo-vertical-vino", "logo-wordmark-pomodoro", "logo-wordmark-vino", "logo-monograma-pomodoro", "logo-monograma-vino", "logo-monograma-crosta", "grafismo-01", "grafismo-02", "grafismo-03", "kv-01_o-silencio", "kv-04_faixa", "kv-05_massa-descansa"],
     mensagem: "Olá! Seguem os arquivos da marca Tácito para redes. Use os PNG. Logo vermelho (Pomodoro) vai sobre fundo escuro; logo vinho (Vino) vai sobre fundo claro. Um acento vermelho por peça. Os key visuals são referência de composição.",
   },
   parceiro: {
     nome: "Para um parceiro", quem: "Evento, collab, app de entrega",
-    ids: ["logo-vertical-pomodoro", "logo-vertical-vino"],
+    ids: ["logo-vertical-pomodoro", "logo-vertical-vino", "logo-horizontal-pomodoro", "logo-horizontal-vino"],
     mensagem: "Olá! Segue o logo da Tácito em duas versões: vermelho (Pomodoro) para fundo escuro e vinho (Vino) para fundo claro. Por favor, não altere cor, proporção nem acrescente efeitos, e me envie a peça para aprovação antes de publicar.",
   },
   imprensa: {
     nome: "Para a imprensa", quem: "Jornalista, guia, assessoria",
-    ids: ["logo-vertical-pomodoro", "logo-vertical-vino", "kv-01_o-silencio"],
+    ids: ["logo-vertical-pomodoro", "logo-vertical-vino", "kv-01_o-silencio", "aplicacao-fachada", "aplicacao-letreiro", "aplicacao-pizza-box"],
     mensagem: "Olá! Seguem o logo da Tácito (versões para fundo escuro e fundo claro) e uma imagem da identidade. Tácito, signature pizzeria.",
   },
 };
