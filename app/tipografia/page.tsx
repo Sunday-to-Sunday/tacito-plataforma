@@ -52,7 +52,7 @@ export default function Page() {
       </Bloco>
 
       <Bloco id="hierarquia" titulo="Hierarquia em uso" sub="Como as fontes se combinam numa peça real: o cardápio.">
-        <div style={{ background: "var(--fior)", color: "var(--carbone)", padding: "clamp(20px, 5vw, 48px)", maxWidth: 560 }}>
+        <div style={{ background: "#fff", border: "1px solid var(--line)", color: "var(--carbone)", padding: "clamp(20px, 5vw, 48px)", maxWidth: 560 }}>
           <p style={{ fontFamily: "var(--mono)", fontSize: 11, letterSpacing: "0.14em", color: "#980c14" }}>MARGHERITA</p>
           <p style={{ fontSize: 15, marginTop: 6, maxWidth: "38ch" }}>Molho de tomate pelati, fior di latte, folhas de manjericão fresco, parmesão e azeite.</p>
           <p style={{ fontFamily: "var(--mono)", fontSize: 12, letterSpacing: "0.1em", marginTop: 8 }}>R$ 00</p>

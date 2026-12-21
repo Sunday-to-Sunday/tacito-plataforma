@@ -1,5 +1,5 @@
 // Fonte única dos dados da marca. Tudo aqui veio do Figma da Tácito ou está marcado como proposta.
-export const VERSAO = { numero: "0.1", data: "21/12/2026" };
+export const VERSAO = { numero: "0.2", data: "21/12/2026" };
 
 export type Cor = { id: string; nome: string; hex: string; papel: string; clara: boolean };
 export const CORES: Cor[] = [
@@ -57,7 +57,6 @@ export const CAPITULOS: Capitulo[] = [
   { slug: "downloads", titulo: "Downloads", leigo: "Baixar arquivos", tese: "Chegue com uma necessidade, saia com o arquivo certo.", grupo: "Arquivos", busca: "baixar download arquivos kit zip grafica social dicionario" },
   { slug: "estudio", titulo: "Estúdio Tácito", leigo: "Criar um grafismo", tese: "Crie dentro das regras da marca e exporte.", grupo: "Criar", busca: "criar gerar grafismo post story fundo estudio compor" },
   { slug: "ia", titulo: "Arquivos para IA", leigo: "Usar com IA", tese: "As regras em texto, para qualquer assistente seguir.", grupo: "Criar", busca: "ia inteligencia artificial prompt chatgpt claude markdown" },
-  { slug: "referencias", titulo: "Referências", leigo: "Referências e créditos", tese: "De onde vieram as ideias deste hub.", grupo: "Criar", busca: "referencias creditos" },
 ];
 
 export type Arquivo = { formato: string; caminho: string; para: string };

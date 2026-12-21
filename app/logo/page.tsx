@@ -53,7 +53,7 @@ export default function Page() {
       <Bloco id="protecao" titulo="Área de proteção e tamanho mínimo" sub="Área de proteção é o espaço vazio que sobra em volta do logo para ele respirar. Tamanho mínimo é o menor tamanho em que ele ainda se lê.">
         <p style={{ marginBottom: 14 }}><Proposta /> <span className="muted" style={{ fontSize: 14 }}>Estes valores ainda não estão na identidade oficial. São uma sugestão de trabalho até serem validados.</span></p>
         <div className="duas">
-          <div style={{ background: "var(--fior)", padding: "12%", display: "grid", placeItems: "center" }}>
+          <div style={{ background: "var(--fior)", border: "1px solid var(--line)", padding: "12%", display: "grid", placeItems: "center" }}>
             <div style={{ outline: "1px dashed #980c14", outlineOffset: "calc(2.2vw + 10px)" }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={urlAtivo("logo/tacito_logo_vertical_vino_v1.svg")} alt="Logo com área de proteção indicada por linha tracejada" style={{ width: 200 }} />
@@ -63,7 +63,7 @@ export default function Page() {
             <p><b>Respiro:</b> deixe em volta do logo, no mínimo, a altura da letra T da assinatura. Nada entra nessa área: nem texto, nem borda, nem foto com detalhe.</p>
             <p><b>Tamanho mínimo em tela:</b> 96px de largura na versão vertical. Abaixo disso, use só a assinatura, até 56px.</p>
             <p><b>Tamanho mínimo impresso:</b> 25mm de largura na versão vertical.</p>
-            <div className="linha" style={{ alignItems: "flex-end", marginTop: 14, background: "var(--fior)", padding: 16 }}>
+            <div className="linha" style={{ alignItems: "flex-end", marginTop: 14, border: "1px solid var(--line)", padding: 16 }}>
               {[160, 120, 96].map((w) => (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img key={w} src={urlAtivo("logo/tacito_logo_vertical_vino_v1.svg")} alt={`Logo a ${w}px`} style={{ width: w }} />

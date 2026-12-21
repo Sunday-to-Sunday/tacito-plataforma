@@ -1,20 +1,23 @@
 import { Bloco, Capitulo } from "@/components/ui";
-import Estudio from "@/components/Estudio";
 
 export const metadata = { title: "Estúdio Tácito" };
 
 export default function Page() {
   return (
-    <Capitulo slug="estudio" regra="O Estúdio só usa cores, fontes e logo oficiais. Se algo sair da regra, ele avisa e sugere a correção.">
-      <Bloco id="criar" titulo="Criar uma peça" sub="Escolha um modelo pronto ou ajuste os controles. A peça aparece na hora e sai no tamanho certo para postar ou imprimir.">
-        <Estudio />
+    <Capitulo slug="estudio" regra="Crie grafismos, ilustrações e padronagens com o traço da marca. As cores e o logo já são os oficiais.">
+      <Bloco id="criar" titulo="Ateliê" sub="Gere um grafismo, polvilhe grãos de farinha, escolha uma ilustração ou desenhe com a bisnaga. Depois baixe em PNG ou SVG, ou grave um vídeo do desenho.">
+        <p style={{ marginBottom: 12 }}>
+          <a className="btn" href="/estudio/app" target="_blank" rel="noreferrer">Abrir em tela cheia ↗</a>
+        </p>
+        <iframe className="atelie" src="/estudio/app" title="Tácito Studio" allow="clipboard-write" />
       </Bloco>
-      <Bloco id="pendente" titulo="O que ainda não está aqui" sub="O Estúdio está na primeira versão. Estes itens entram nas próximas.">
+      <Bloco id="dicas" titulo="Para começar">
         <div className="prosa">
           <ul>
-            <li><b>Biblioteca de ilustrações para combinar.</b> Hoje o Estúdio compõe com fios, logo e frase. As ilustrações da marca ainda são baixadas em Downloads.</li>
-            <li><b>Exportação em PDF.</b> Para a gráfica, por enquanto exporte o SVG ou o PNG em A4.</li>
-            <li><b>Fonte Aschcroft.</b> A fonte de títulos ainda não está disponível aqui. As frases usam DM Sans ou DM Mono.</li>
+            <li><b>Folha:</b> escolha o formato (post, story, A4, caixa de pizza) e a combinação de papel e tinta da marca.</li>
+            <li><b>Grafismo:</b> clique em “Gerar” e sorteie até gostar. Ajuste tamanho dos laços e densidade.</li>
+            <li><b>Logo na folha:</b> ligue na aba Folha. Ele sai no PNG, no SVG e nos vídeos.</li>
+            <li>No celular, use “Abrir em tela cheia”.</li>
           </ul>
         </div>
       </Bloco>

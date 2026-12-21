@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: { default: "Tácito · Plataforma da marca", template: "%s · Tácito" },
   robots: { index: false, follow: false },
 };
-export const viewport: Viewport = { themeColor: "#2e120e" };
+export const viewport: Viewport = { themeColor: "#ebe7db" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
