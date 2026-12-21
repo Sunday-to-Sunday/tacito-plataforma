@@ -1,0 +1,10 @@
+.main { min-height: 100dvh; display: grid; place-items: center; padding: 24px 16px; }
+.card { width: 100%; max-width: 380px; display: grid; gap: 14px; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; color: var(--semola); }
+.title { font-size: 32px; font-weight: 500; line-height: 1.1; }
+.text { color: var(--semola); line-height: 1.5; }
+.label { font-size: 15px; }
+.input { height: 48px; padding: 0 14px; font: inherit; color: var(--fior); background: transparent; border: 1px solid var(--semola); border-radius: 2px; }
+.input:focus-visible, .button:focus-visible { outline: 2px solid var(--fior); outline-offset: 2px; }
+.button { height: 48px; font: inherit; font-weight: 600; color: var(--carbone); background: var(--fior); border: 0; border-radius: 2px; cursor: pointer; }
+.error { color: var(--fior); font-size: 14px; border-left: 2px solid var(--pomodoro); padding-left: 10px; }
