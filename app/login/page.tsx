@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import styles from "../page.module.css";
 
-export const metadata = { title: "Entrar · Tácito" };
+export const metadata = { title: "Entrar" };
 
 async function LoginForm({
   searchParams,
