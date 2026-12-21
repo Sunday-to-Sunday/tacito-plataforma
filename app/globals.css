@@ -184,3 +184,40 @@ dialog.busca p { padding: 18px; color: var(--muted); }
 .duas.completa { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); }
 @media (max-width: 860px) { .duas.completa { grid-template-columns: minmax(0, 1fr); } }
 .duas > *, .card .corpo > * { min-width: 0; }
+/* Tipografia */
+.fontes { display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .fontes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .fontes { grid-template-columns: minmax(0, 1fr); } }
+.fonte { border: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; min-width: 0; }
+.fonte .especime { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 1px solid var(--line); }
+.fonte .dentro { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.fonte h3 { font-family: var(--display); font-weight: 400; font-size: 28px; line-height: 1.1; }
+.fonte .uso { font-size: 14px; color: var(--muted); }
+.fonte .amostra-frase { background: rgba(46, 18, 14, 0.05); padding: 12px 14px; margin-top: 4px; overflow-wrap: anywhere; }
+.fonte .pe { margin-top: auto; padding-top: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 14px; }
+.combinar { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+@media (max-width: 860px) { .combinar { grid-template-columns: minmax(0, 1fr); } }
+.combinar .peca { background: #fff; border: 1px solid var(--line); color: var(--carbone); padding: clamp(20px, 5vw, 44px); }
+.niveis { display: grid; gap: 0; border-top: 1px solid var(--line); margin: 0; }
+.niveis > div { padding: 14px 0; border-bottom: 1px solid var(--line); display: grid; gap: 2px; }
+.niveis dt { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.niveis dt b { font-weight: 500; font-size: 17px; }
+.niveis dd { margin: 0; font-size: 14px; }
+.instalar { border: 1px solid var(--line); background: var(--surface); padding: clamp(14px, 3vw, 22px); max-width: 760px; }
+.instalar .abas { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); max-width: 420px; }
+.instalar .abas button { min-height: 44px; border: 0; background: transparent; cursor: pointer; font-size: 15px; color: var(--muted); }
+.instalar .abas button + button { border-left: 1px solid var(--line); }
+.instalar .abas button[aria-selected="true"] { background: var(--fg); color: var(--bg); font-weight: 600; }
+.instalar ol { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 14px; }
+.instalar li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: start; }
+.instalar li span { width: 30px; height: 30px; border-radius: 50%; background: var(--fg); color: var(--bg); display: grid; place-items: center; font-size: 14px; font-weight: 600; }
+.instalar li p { padding-top: 3px; }
+@media (max-width: 640px) {
+  .cap { gap: 10px; padding-bottom: 20px; margin-bottom: 26px; }
+  section.bloco { margin-bottom: 44px; }
+  section.bloco > h2 { font-size: 26px; }
+  .regra { font-size: 15px; }
+  .btn { min-height: 46px; }
+  .linha > .btn.cheio { flex: 1 1 100%; }
+  .carrossel .miniaturas button { flex-basis: 72px; }
+}

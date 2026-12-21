@@ -1,84 +1,94 @@
+import Instalar from "@/components/Instalar";
 import Testador from "@/components/Testador";
 import { Bloco, Capitulo, Proposta } from "@/components/ui";
 import { urlAtivo } from "@/lib/brand";
 
 export const metadata = { title: "Tipografia" };
 
+type Fonte = { slug: string; papel: string; nome: string; uso: string; frase: string; estilo: React.CSSProperties; meta: string; acao: React.ReactNode };
+const FONTES: Fonte[] = [
+  {
+    slug: "ashcroft", papel: "Títulos e frases", nome: "Ashcroft",
+    uso: "Manchetes, frases de impacto e nomes de seção. Fonte da Peregrin Studio, licenciada pela Tácito.",
+    frase: "Toda obra termina em uma assinatura.",
+    estilo: { fontFamily: "var(--display)", fontSize: 26, lineHeight: 1.15 },
+    meta: "16 estilos",
+    acao: <a className="btn peq" href={urlAtivo("fonte/tacito_fonte_ashcroft_v1.zip", true)} download>Baixar a fonte (ZIP)</a>,
+  },
+  {
+    slug: "dm-sans", papel: "Textos", nome: "DM Sans",
+    uso: "Texto corrido: cardápio, ingredientes, legendas. Tudo o que precisa ser lido sem esforço.",
+    frase: "Molho de tomate pelati, fior di latte e manjericão fresco.",
+    estilo: { fontFamily: "var(--sans)", fontSize: 18, lineHeight: 1.4 },
+    meta: "Gratuita",
+    acao: <a className="btn peq" href="https://fonts.google.com/specimen/DM+Sans" target="_blank" rel="noreferrer">Google Fonts ↗</a>,
+  },
+  {
+    slug: "dm-mono", papel: "Detalhes", nome: "DM Mono",
+    uso: "Preços, horários, endereço, rótulos e descritores. Sempre em caixa-alta e em tamanho pequeno.",
+    frase: "Signature pizzeria · São Paulo · 2026",
+    estilo: { fontFamily: "var(--mono)", fontSize: 13, lineHeight: 1.6, letterSpacing: "0.12em", textTransform: "uppercase" },
+    meta: "Gratuita",
+    acao: <a className="btn peq" href="https://fonts.google.com/specimen/DM+Mono" target="_blank" rel="noreferrer">Google Fonts ↗</a>,
+  },
+];
+const NIVEIS: [string, string, string, string][] = [
+  ["Título", "Ashcroft", "Manchetes, frases, nome das seções", "A partir de 32px"],
+  ["Texto", "DM Sans Regular", "Descrições, legendas, parágrafos", "15 a 18px"],
+  ["Rótulo", "DM Mono, caixa-alta", "Nome do prato, preço, descritor, data", "11 a 13px, espaçamento aberto"],
+];
+
 export default function Page() {
   return (
     <Capitulo slug="tipografia" regra="Ashcroft nos títulos. DM Sans nos textos. DM Mono, em caixa-alta, nos detalhes: preços, rótulos e descritores.">
-      <Bloco id="fontes" titulo="As três fontes" sub="Cada uma tem um papel. Não troque os papéis.">
-        <div className="grade larga">
-          <article className="card">
-            <div className="previa" style={{ aspectRatio: "16/9" }}>
+      <Bloco id="fontes" titulo="As três fontes" sub="As fontes são a voz visual da marca. Cada uma tem um papel; não troque os papéis.">
+        <div className="fontes">
+          {FONTES.map((f) => (
+            <article className="fonte" key={f.slug}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={urlAtivo("tipografia/tacito_tipografia_ashcroft_especime_v1.png")} alt="Espécime da fonte Ashcroft" loading="lazy" />
-            </div>
-            <div className="corpo">
-              <span className="mono muted">Títulos e frases</span>
-              <h3>Ashcroft</h3>
-              <p>Tipografia marcante para títulos e textos de impacto. Fonte desenvolvida por Peregrin Studio. Os títulos desta plataforma já usam a Ashcroft.</p>
-              <p>A Tácito tem os direitos de uso da Ashcroft. Use só em peças da marca.</p>
-              <a className="btn peq" href={urlAtivo("fonte/tacito_fonte_ashcroft_v1.zip", true)} download>Baixar a fonte (ZIP)</a>
-            </div>
-          </article>
-          <article className="card">
-            <div className="previa" style={{ aspectRatio: "16/9" }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={urlAtivo("tipografia/tacito_tipografia_dm-sans_especime_v1.png")} alt="Espécime da fonte DM Sans" loading="lazy" />
-            </div>
-            <div className="corpo">
-              <span className="mono muted">Textos</span>
-              <h3>DM Sans</h3>
-              <p>Sem serifa geométrica, de formas abertas e espaçamento generoso. Assume o texto corrido: cardápio, ingredientes, legendas, tudo o que precisa ser lido sem esforço. Não chama atenção para si. Essa é a função.</p>
-              <a className="btn peq" href="https://fonts.google.com/specimen/DM+Sans" target="_blank" rel="noreferrer">Baixar no Google Fonts ↗</a>
-            </div>
-          </article>
-          <article className="card">
-            <div className="previa" style={{ aspectRatio: "16/9" }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={urlAtivo("tipografia/tacito_tipografia_dm-mono_especime_v1.png")} alt="Espécime da fonte DM Mono" loading="lazy" />
-            </div>
-            <div className="corpo">
-              <span className="mono muted">Detalhes</span>
-              <h3>DM Mono</h3>
-              <p>Parente monoespaçada da DM Sans: cada letra ocupa a mesma largura, como numa ficha técnica. Cuida dos números e dos detalhes: preços, horários, endereço, horas de fermentação. É o lado técnico da Tácito, escrito sem enfeite.</p>
-              <a className="btn peq" href="https://fonts.google.com/specimen/DM+Mono" target="_blank" rel="noreferrer">Baixar no Google Fonts ↗</a>
-            </div>
-          </article>
+              <img className="especime" src={urlAtivo(`tipografia/tacito_tipografia_${f.slug}_especime_v1.png`)} alt={`Espécime da fonte ${f.nome}`} loading="lazy" />
+              <div className="dentro">
+                <span className="mono muted">{f.papel}</span>
+                <h3>{f.nome}</h3>
+                <p className="uso">{f.uso}</p>
+                <p className="amostra-frase" style={f.estilo}>{f.frase}</p>
+                <div className="pe">
+                  <span className="muted">{f.meta}</span>
+                  {f.acao}
+                </div>
+              </div>
+            </article>
+          ))}
         </div>
+      </Bloco>
+
+      <Bloco id="hierarquia" titulo="Como combinar" sub="As três fontes juntas numa peça real: o cardápio.">
+        <div className="combinar">
+          <div className="peca">
+            <p style={{ fontFamily: "var(--display)", fontSize: 30, lineHeight: 1.05, marginBottom: 14 }}>Pizzas assinadas</p>
+            <p style={{ fontFamily: "var(--mono)", fontSize: 11, letterSpacing: "0.14em", color: "#980c14" }}>MARGHERITA</p>
+            <p style={{ fontSize: 15, marginTop: 6, maxWidth: "38ch" }}>Molho de tomate pelati, fior di latte, folhas de manjericão fresco, parmesão e azeite.</p>
+            <p style={{ fontFamily: "var(--mono)", fontSize: 12, letterSpacing: "0.1em", marginTop: 8 }}>R$ 00</p>
+          </div>
+          <dl className="niveis">
+            {NIVEIS.map(([nivel, fonte, uso, tam]) => (
+              <div key={nivel}>
+                <dt><span className="mono muted">{nivel}</span><b>{fonte}</b></dt>
+                <dd>{uso}</dd>
+                <dd className="muted">{tam}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <p style={{ marginTop: 12 }}><Proposta /> <span className="muted" style={{ fontSize: 14 }}>Os tamanhos são ponto de partida, ainda não validados. O preço é um exemplo de formato, não um valor real.</span></p>
       </Bloco>
 
       <Bloco id="testar" titulo="Teste sua manchete" sub="Escreva o texto e veja como fica antes de aplicar.">
         <Testador />
       </Bloco>
 
-      <Bloco id="hierarquia" titulo="Hierarquia em uso" sub="Como as fontes se combinam numa peça real: o cardápio.">
-        <div style={{ background: "#fff", border: "1px solid var(--line)", color: "var(--carbone)", padding: "clamp(20px, 5vw, 48px)", maxWidth: 560 }}>
-          <p style={{ fontFamily: "var(--display)", fontSize: 30, lineHeight: 1.05, marginBottom: 14 }}>Pizzas assinadas</p>
-          <p style={{ fontFamily: "var(--mono)", fontSize: 11, letterSpacing: "0.14em", color: "#980c14" }}>MARGHERITA</p>
-          <p style={{ fontSize: 15, marginTop: 6, maxWidth: "38ch" }}>Molho de tomate pelati, fior di latte, folhas de manjericão fresco, parmesão e azeite.</p>
-          <p style={{ fontFamily: "var(--mono)", fontSize: 12, letterSpacing: "0.1em", marginTop: 8 }}>R$ 00</p>
-        </div>
-        <div className="rolagem" style={{ marginTop: 18 }}>
-          <table>
-            <thead><tr><th>Nível</th><th>Fonte</th><th>Uso</th><th>Tamanho de partida</th></tr></thead>
-            <tbody>
-              <tr><td>Título</td><td>Ashcroft</td><td>Manchetes, frases, nome das seções</td><td>A partir de 32px</td></tr>
-              <tr><td>Texto</td><td>DM Sans Regular</td><td>Descrições, legendas, parágrafos</td><td>15 a 18px</td></tr>
-              <tr><td>Rótulo</td><td>DM Mono, caixa-alta</td><td>Nome do prato, preço, descritor, data</td><td>11 a 13px, espaçamento aberto</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p style={{ marginTop: 12 }}><Proposta /> <span className="muted" style={{ fontSize: 14 }}>Os tamanhos são ponto de partida, ainda não validados. O preço acima é um exemplo de formato, não um valor real.</span></p>
-      </Bloco>
-
-      <Bloco id="instalar" titulo="Como instalar" sub="As fontes DM são gratuitas. A Ashcroft é licenciada pela Tácito: baixe o ZIP acima e instale os arquivos .otf do mesmo jeito.">
-        <div className="grade">
-          <div className="prosa"><h3>No Mac</h3><p className="muted">Baixe a fonte, abra cada arquivo (.otf ou .ttf) e clique em “Instalar”. Reabra o programa em que vai usar.</p></div>
-          <div className="prosa"><h3>No Windows</h3><p className="muted">Baixe, clique com o botão direito no arquivo (.otf ou .ttf) e escolha “Instalar para todos os usuários”.</p></div>
-          <div className="prosa"><h3>No Canva</h3><p className="muted">DM Sans e DM Mono já existem no Canva: procure pelo nome. A Ashcroft precisa ser enviada em “Kit de marca”, recurso do Canva Pro.</p></div>
-        </div>
+      <Bloco id="instalar" titulo="Como instalar" sub="Leva menos de dois minutos.">
+        <Instalar />
       </Bloco>
     </Capitulo>
   );
