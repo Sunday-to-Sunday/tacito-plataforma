@@ -20,7 +20,7 @@ ${CORES.map((c) => `- ${c.nome} ${c.hex}: ${c.papel}`).join("\n")}
 Regra: fundos escuros dominam. O vermelho Pomodoro aparece uma vez por peça. Não use cores fora desta lista.
 
 ## Tipografia
-- Títulos: Aschcroft (serifada display, Peregrin Studio).
+- Títulos: Ashcroft (serifada display, Peregrin Studio).
 - Textos: DM Sans.
 - Detalhes (preços, rótulos, descritores): DM Mono em caixa-alta, tamanho pequeno, espaçamento aberto.
 

@@ -4,7 +4,7 @@ import { get, put } from "@vercel/blob";
 
 const TIPOS: Record<string, string> = {
   ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp",
-  ".pdf": "application/pdf", ".mp4": "video/mp4", ".md": "text/markdown; charset=utf-8", ".zip": "application/zip",
+  ".pdf": "application/pdf", ".mp4": "video/mp4", ".md": "text/markdown; charset=utf-8", ".zip": "application/zip", ".otf": "font/otf", ".woff2": "font/woff2",
 };
 export const tipoDe = (p: string) => TIPOS[path.extname(p).toLowerCase()] ?? "application/octet-stream";
 

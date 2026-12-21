@@ -19,8 +19,12 @@ export default function Page() {
           <Pendente titulo="Grafismos 04 e 05">Os dois últimos grafismos da apresentação estão vazios no arquivo de origem. Entram aqui quando forem exportados.</Pendente>
         </div>
       </Bloco>
-      <Bloco id="ilustracoes" titulo="Ilustrações" sub="Desenho a pincel, no mesmo traço do logo.">
-        <div className="grade larga">{ATIVOS.filter((a) => a.categoria === "Ilustração").map((a) => <CardAtivo key={a.id} a={a} />)}</div>
+      <Bloco id="ilustracoes" titulo="Ilustrações" sub="Desenho a pincel, no mesmo traço do logo. A primeira vem da identidade; as outras quatro foram feitas no Estúdio Tácito.">
+        <div className="grade">{ATIVOS.filter((a) => a.categoria === "Ilustração").map((a) => <CardAtivo key={a.id} a={a} />)}</div>
+        <div className="cta">
+          <b>Quer criar mais ilustrações como essas?</b>
+          <Link className="btn cheio" href="/estudio">Abrir o Estúdio Tácito →</Link>
+        </div>
       </Bloco>
       <Bloco id="regras" titulo="Regras de uso">
         <p style={{ marginBottom: 12 }}><Proposta /></p>

@@ -1,9 +1,16 @@
+@font-face { font-family: "Ashcroft"; src: url("/ativos/fonte/Ashcroft-Light.otf") format("opentype"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "Ashcroft"; src: url("/ativos/fonte/Ashcroft-Regular.otf") format("opentype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Ashcroft"; src: url("/ativos/fonte/Ashcroft-Medium.otf") format("opentype"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Ashcroft"; src: url("/ativos/fonte/Ashcroft-SemiBold.otf") format("opentype"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Ashcroft"; src: url("/ativos/fonte/Ashcroft-Bold.otf") format("opentype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Ashcroft"; src: url("/ativos/fonte/Ashcroft-LightItalic.otf") format("opentype"); font-weight: 300; font-style: italic; font-display: swap; }
+@font-face { font-family: "Ashcroft"; src: url("/ativos/fonte/Ashcroft-Italic.otf") format("opentype"); font-weight: 400; font-style: italic; font-display: swap; }
 :root {
   --carbone: #2e120e; --vino: #4d060c; --san-marzano: #980c14; --crosta: #af5828;
   --pomodoro: #ed051d; --semola: #b39362; --fior: #ebe7db;
   --bg: var(--fior); --fg: var(--carbone); --muted: #6a4a41; --line: rgba(46, 18, 14, 0.18);
   --surface: rgba(46, 18, 14, 0.035);
-  --sans: var(--font-dm-sans), system-ui, sans-serif; --mono: var(--font-dm-mono), ui-monospace, monospace;
+  --sans: var(--font-dm-sans), system-ui, sans-serif; --display: "Ashcroft", var(--font-dm-sans), Georgia, serif; --mono: var(--font-dm-mono), ui-monospace, monospace;
   --side: 248px; --pad: clamp(16px, 4vw, 56px);
 }
 * { box-sizing: border-box; margin: 0; }
@@ -48,11 +55,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* Tipografia de página */
 .cap { display: grid; gap: 14px; padding-bottom: 28px; margin-bottom: 36px; border-bottom: 1px solid var(--line); }
-.cap h1 { font-size: clamp(34px, 6vw, 64px); font-weight: 300; line-height: 1.02; letter-spacing: -0.03em; }
-.cap .tese { font-size: clamp(18px, 2.4vw, 24px); color: var(--muted); max-width: 30ch; line-height: 1.3; }
+.cap h1 { font-family: var(--display); font-size: clamp(38px, 6.5vw, 72px); font-weight: 400; line-height: 1; letter-spacing: -0.01em; }
+.cap .tese { font-family: var(--display); font-style: italic; font-size: clamp(20px, 2.6vw, 27px); color: var(--muted); max-width: 30ch; line-height: 1.3; }
 .regra { border-left: 2px solid var(--pomodoro); padding: 10px 14px; background: var(--surface); max-width: 68ch; }
 section.bloco { margin-bottom: 64px; scroll-margin-top: 24px; }
-section.bloco > h2 { font-size: 26px; font-weight: 400; letter-spacing: -0.015em; margin-bottom: 6px; }
+section.bloco > h2 { font-family: var(--display); font-size: 30px; font-weight: 400; letter-spacing: -0.005em; line-height: 1.15; margin-bottom: 6px; }
 section.bloco > p.sub { color: var(--muted); max-width: 64ch; margin-bottom: 20px; }
 h3 { font-size: 17px; font-weight: 500; }
 p + p { margin-top: 10px; }
@@ -100,17 +107,17 @@ th { color: var(--muted); font-weight: 400; }
 
 /* Home */
 .hero { padding: clamp(24px, 6vw, 72px) 0 40px; display: grid; gap: 18px; }
-.hero h1 { font-size: clamp(40px, 8vw, 92px); font-weight: 300; line-height: 0.98; letter-spacing: -0.035em; max-width: 12ch; }
+.hero h1 { font-family: var(--display); font-size: clamp(44px, 8.5vw, 100px); font-weight: 400; line-height: 0.96; letter-spacing: -0.015em; max-width: 12ch; }
 .hero p { font-size: clamp(17px, 2vw, 21px); color: var(--muted); max-width: 46ch; }
 .tarefas { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
 .tarefa { border: 1px solid var(--line); padding: 18px; text-decoration: none; display: grid; gap: 4px; min-height: 96px; align-content: space-between; background: var(--surface); }
 .tarefa:hover { border-color: var(--fg); }
-.tarefa b { font-weight: 500; font-size: 18px; }
+.tarefa b { font-family: var(--display); font-weight: 500; font-size: 21px; line-height: 1.15; }
 .tarefa span { color: var(--muted); font-size: 14px; }
 .indice { display: grid; gap: 0; }
 .indice a { display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
 .indice a:hover b { text-decoration: underline; text-underline-offset: 4px; }
-.indice a b { font-weight: 400; font-size: 20px; }
+.indice a b { font-family: var(--display); font-weight: 400; font-size: 23px; }
 .indice a span:last-child { color: var(--muted); font-size: 14px; text-align: right; }
 @media (max-width: 560px) { .indice a { grid-template-columns: 32px 1fr; } .indice a span:last-child { display: none; } }
 
@@ -157,3 +164,19 @@ dialog.busca p { padding: 18px; color: var(--muted); }
 .grade.larga { grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); }
 .atelie { width: 100%; height: min(86vh, 900px); min-height: 640px; border: 1px solid var(--line); background: #e9e8e6; display: block; }
 .main:has(.atelie) { max-width: 1500px; }
+.carrossel { display: grid; gap: 10px; }
+.carrossel .trilho { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; border: 1px solid var(--line); scrollbar-width: none; }
+.carrossel .trilho::-webkit-scrollbar { display: none; }
+.carrossel figure { flex: 0 0 100%; margin: 0; scroll-snap-align: start; aspect-ratio: 16 / 9; background: #fff; }
+.carrossel figure img { width: 100%; height: 100%; object-fit: contain; }
+.carrossel .barra { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.carrossel .miniaturas { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+.carrossel .miniaturas button { flex: 0 0 96px; padding: 0; border: 1px solid var(--line); background: none; cursor: pointer; opacity: 0.55; }
+.carrossel .miniaturas button[aria-current="true"] { opacity: 1; outline: 2px solid var(--fg); outline-offset: 1px; }
+.carrossel .miniaturas img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.guia { display: grid; gap: 0; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); border-top: 1px solid var(--line); }
+.guia > div { padding: 18px 18px 18px 0; border-bottom: 1px solid var(--line); }
+.guia h3 { font-family: var(--display); font-size: 22px; font-weight: 400; margin: 4px 0 6px; }
+.guia p { font-size: 15px; color: var(--muted); }
+.cta { border: 1px solid var(--line); background: var(--surface); padding: clamp(18px, 4vw, 32px); display: flex; gap: 16px; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-top: 18px; }
+.cta b { font-family: var(--display); font-weight: 400; font-size: 24px; line-height: 1.15; }

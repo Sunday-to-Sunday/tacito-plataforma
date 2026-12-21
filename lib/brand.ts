@@ -1,5 +1,5 @@
 // Fonte única dos dados da marca. Tudo aqui veio do Figma da Tácito ou está marcado como proposta.
-export const VERSAO = { numero: "0.2", data: "21/12/2026" };
+export const VERSAO = { numero: "0.3", data: "21/12/2026" };
 
 export type Cor = { id: string; nome: string; hex: string; papel: string; clara: boolean };
 export const CORES: Cor[] = [
@@ -47,7 +47,7 @@ export const CAPITULOS: Capitulo[] = [
   { slug: "conceito", titulo: "Conceito", leigo: "O que é a Tácito", tese: "O que está implícito não precisa ser dito.", grupo: "Marca", busca: "sobre marca atributos conceito tacito significado" },
   { slug: "logo", titulo: "Logo", leigo: "Baixar o logo", tese: "O logo é a assinatura da casa.", grupo: "Marca", busca: "logo logotipo marca assinatura branco vermelho png svg selo monograma" },
   { slug: "cores", titulo: "Cores", leigo: "Cores da marca", tese: "Sete cores, um acento por peça.", grupo: "Marca", busca: "cor cores paleta vermelho vinho bege hex rgb cmyk" },
-  { slug: "tipografia", titulo: "Tipografia", leigo: "Fontes da marca", tese: "Três fontes, cada uma com um papel.", grupo: "Marca", busca: "fonte fontes letra tipografia aschcroft dm sans mono" },
+  { slug: "tipografia", titulo: "Tipografia", leigo: "Fontes da marca", tese: "Três fontes, cada uma com um papel.", grupo: "Marca", busca: "fonte fontes letra tipografia ashcroft dm sans mono" },
   { slug: "grafismo", titulo: "Grafismo", leigo: "Fundos e fios", tese: "Fios de molho desenhados à mão.", grupo: "Marca", busca: "grafismo fundo fios textura pattern ilustracao" },
   { slug: "fotografia", titulo: "Fotografia", leigo: "Como são as fotos", tese: "Luz baixa, pessoas implícitas, pizza de verdade.", grupo: "Marca", busca: "foto fotos fotografia imagem imagens" },
   { slug: "motion", titulo: "Motion", leigo: "Animações", tese: "O logo se escreve como uma assinatura.", grupo: "Marca", busca: "animacao motion video gif movimento" },
@@ -106,19 +106,18 @@ export const ATIVOS: Ativo[] = [
     ],
     busca: "ilustracao desenho vinho taca pizza mesa cardapio",
   },
+  ...([["pizzaiolo", "Pizzaiolo"], ["brinde", "Brinde"], ["pizza", "Pizza de cima"], ["forno", "Forno a lenha"]] as const).map(([arq, nome]): Ativo => ({
+    id: `ilustracao-${arq}`, nome: `Ilustração · ${nome}`, categoria: "Ilustração",
+    quando: "Exemplo feito no Estúdio Tácito, em Vino sobre Fior di Latte.", previa: `ilustracao/tacito_ilustracao_${arq}_v1.png`,
+    arquivos: [{ formato: "PNG", caminho: `ilustracao/tacito_ilustracao_${arq}_v1.png`, para: "PNG: 1080 × 1080, pronto para post." }],
+    busca: `ilustracao desenho ${nome.toLowerCase()} estudio`,
+  })),
   ...KVS.map(([arq, nome]): Ativo => ({
     id: `kv-${arq}`, nome: `Key visual · ${nome}`, categoria: "Key visual",
     quando: "Peça-mãe: referência de composição para criar peças novas.", previa: `prev/kv_${arq}.jpg`,
     arquivos: [{ formato: "PNG", caminho: `kv/tacito_kv_${arq}_v1.png`, para: PARA.pngPeca }],
     busca: `key visual kv peca ${nome.toLowerCase()} cartaz poster`,
   })),
-  {
-    id: "especime-aschcroft", nome: "Espécime da Aschcroft", categoria: "Tipografia",
-    quando: "Imagem de referência da fonte de títulos. Não substitui o arquivo da fonte.",
-    previa: "tipografia/tacito_tipografia_aschcroft_especime_v1.png",
-    arquivos: [{ formato: "PNG", caminho: "tipografia/tacito_tipografia_aschcroft_especime_v1.png", para: "PNG: imagem de referência." }],
-    busca: "fonte aschcroft especime tipografia",
-  },
 ];
 export const ativo = (id: string) => ATIVOS.find((a) => a.id === id)!;
 export const urlAtivo = (caminho: string, baixar = false) => `/ativos/${caminho}${baixar ? "?baixar=1" : ""}`;

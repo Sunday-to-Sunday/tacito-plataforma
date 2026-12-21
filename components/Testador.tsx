@@ -2,15 +2,16 @@
 import { useState } from "react";
 
 const FONTES = [
+  { id: "display", nome: "Ashcroft", familia: "var(--display)" },
   { id: "sans", nome: "DM Sans", familia: "var(--sans)" },
   { id: "mono", nome: "DM Mono", familia: "var(--mono)" },
 ];
 
 export default function Testador() {
   const [texto, setTexto] = useState("Uma boa pizza, uma boa mesa e uma boa noite.");
-  const [fonte, setFonte] = useState("sans");
+  const [fonte, setFonte] = useState("display");
   const [tamanho, setTamanho] = useState(44);
-  const [peso, setPeso] = useState(300);
+  const [peso, setPeso] = useState(400);
   const [caixa, setCaixa] = useState(false);
   const f = FONTES.find((x) => x.id === fonte)!;
   return (
@@ -18,9 +19,8 @@ export default function Testador() {
       <div className="linha">
         <div className="chips" role="group" aria-label="Fonte">
           {FONTES.map((x) => (
-            <button key={x.id} className="chip" aria-pressed={fonte === x.id} onClick={() => { setFonte(x.id); if (x.id === "mono") { setCaixa(true); setPeso(400); } }}>{x.nome}</button>
+            <button key={x.id} className="chip" aria-pressed={fonte === x.id} onClick={() => { setFonte(x.id); if (x.id === "mono") { setCaixa(true); setPeso(400); } else setCaixa(false); }}>{x.nome}</button>
           ))}
-          <button className="chip" disabled title="O arquivo da fonte ainda não foi entregue" style={{ opacity: 0.5 }}>Aschcroft · em produção</button>
         </div>
       </div>
       <label className="campo"><span>Escreva sua manchete</span>
@@ -34,7 +34,7 @@ export default function Testador() {
         <button className="chip" aria-pressed={caixa} onClick={() => setCaixa(!caixa)}>CAIXA-ALTA</button>
       </div>
       <div className="palco" style={{ padding: 24, placeItems: "start", minHeight: 180 }}>
-        <p style={{ fontFamily: f.familia, fontSize: tamanho, fontWeight: peso, lineHeight: 1.1, textTransform: caixa ? "uppercase" : "none", letterSpacing: caixa ? "0.08em" : "-0.02em", overflowWrap: "anywhere" }}>{texto || " "}</p>
+        <p style={{ fontFamily: f.familia, fontSize: tamanho, fontWeight: peso, lineHeight: 1.1, textTransform: caixa ? "uppercase" : "none", letterSpacing: caixa ? "0.08em" : "-0.01em", overflowWrap: "anywhere" }}>{texto || " "}</p>
       </div>
       {fonte === "mono" && !caixa ? <p className="aviso">A DM Mono é usada em caixa-alta, em textos curtos: descritores, preços, rótulos.</p> : null}
       {fonte === "mono" && tamanho > 28 ? <p className="aviso">Grande demais para a DM Mono. Ela é a fonte dos microtextos; para manchete, use a fonte de títulos.</p> : null}

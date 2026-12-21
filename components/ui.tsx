@@ -63,7 +63,7 @@ export function CardAtivo({ a }: { a: Ativo }) {
   const imagem = a.previa ?? a.arquivos[0].caminho;
   return (
     <article className="card" id={a.id}>
-      <div className="previa" style={{ background: fundo }}>
+      <div className="previa" style={{ background: fundo, aspectRatio: a.categoria === "Ilustração" ? "1" : undefined }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={urlAtivo(imagem)} alt={a.nome} loading="lazy" className={a.previa ? undefined : "contido"} />
       </div>
