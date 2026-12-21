@@ -118,6 +118,13 @@ export const ATIVOS: Ativo[] = [
     arquivos: [{ formato: "PNG", caminho: `kv/tacito_kv_${arq}_v1.png`, para: PARA.pngPeca }],
     busca: `key visual kv peca ${nome.toLowerCase()} cartaz poster`,
   })),
+  {
+    id: "fonte-ashcroft", nome: "Fonte Ashcroft", categoria: "Tipografia",
+    quando: "A fonte dos títulos, em 16 estilos. Instale antes de abrir arquivos da marca.",
+    previa: "tipografia/tacito_tipografia_ashcroft_especime_v1.png",
+    arquivos: [{ formato: "ZIP", caminho: "fonte/tacito_fonte_ashcroft_v1.zip", para: "ZIP: 16 arquivos .otf para instalar no computador." }],
+    busca: "fonte ashcroft titulos instalar otf tipografia baixar",
+  },
 ];
 export const ativo = (id: string) => ATIVOS.find((a) => a.id === id)!;
 export const urlAtivo = (caminho: string, baixar = false) => `/ativos/${caminho}${baixar ? "?baixar=1" : ""}`;
