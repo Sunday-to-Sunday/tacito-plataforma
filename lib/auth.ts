@@ -33,3 +33,9 @@ export function isValidSession(cookieValue: string | undefined): boolean {
   if (!token || !cookieValue) return false;
   return safeEqual(cookieValue, token);
 }
+
+/** Confere a sessão dentro de uma rota. O proxy já barra antes; esta é a segunda tranca. */
+export async function temSessao(): Promise<boolean> {
+  const { cookies } = await import("next/headers");
+  return isValidSession((await cookies()).get(SESSION_COOKIE)?.value);
+}
