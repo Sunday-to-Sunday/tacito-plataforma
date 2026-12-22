@@ -99,10 +99,10 @@ export function FerramentaFrase() {
       const topo = ly + lh + 0.045 * H, base = yRodape - 0.07 * H;
       if (linhas.length) {
         espacado(ctx, 0, 0);
-        ctx.font = '400 100px "Ashcroft"';
+        ctx.font = '500 100px "Ashcroft"';
         const maisLarga = Math.max(...linhas.map((l) => ctx.measureText(l).width)) / 100;
         const fs = Math.min(0.118 * U, (0.8 * W) / maisLarga, (base - topo) / (linhas.length * 1.12));
-        ctx.font = `400 ${fs}px "Ashcroft"`; ctx.textAlign = "center";
+        ctx.font = `500 ${fs}px "Ashcroft"`; ctx.textAlign = "center";
         const passo = fs * 1.12, y0 = (topo + base) / 2 - (passo * (linhas.length - 1)) / 2;
         linhas.forEach((l, i) => ctx.fillText(l, W / 2, y0 + i * passo));
         // "SÃO PAULO" e "BRASIL" ao lado da penúltima linha, se couber; senão, no rodapé
